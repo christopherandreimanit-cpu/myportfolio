@@ -6,10 +6,13 @@ import { FaGithub } from "react-icons/fa";
 
 export default function Home() {
   const [darkMode, setDarkMode] = useState(false);
+  const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
+    // Check local storage before showing the page
     const savedTheme = localStorage.getItem("theme");
     if (savedTheme === "dark") setDarkMode(true);
+    setMounted(true);
   }, []);
 
   const handleTheme = () => {
@@ -18,11 +21,14 @@ export default function Home() {
     localStorage.setItem("theme", newMode ? "dark" : "light");
   };
 
+  if (!mounted) return null; // Prevents the flicker
+
   const pageBg = darkMode ? "bg-gray-900 text-white" : "bg-gray-50 text-gray-900";
   const textMuted = darkMode ? "text-gray-400" : "text-gray-600";
 
   return (
     <div className={`min-h-screen font-sans transition-all duration-300 ${pageBg}`}>
+      {/* ... rest of your home page content stays exactly the same ... */}
       <div className="flex justify-between items-center px-8 py-6 max-w-6xl mx-auto">
         <Link href="/" className="text-xl font-bold">My Portfolio.</Link>
         <div className="flex gap-4 items-center">

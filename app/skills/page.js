@@ -6,10 +6,12 @@ import { FaGithub } from "react-icons/fa";
 
 export default function Skills() {
   const [darkMode, setDarkMode] = useState(false);
+  const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
     const savedTheme = localStorage.getItem("theme");
     if (savedTheme === "dark") setDarkMode(true);
+    setMounted(true);
   }, []);
 
   const handleTheme = () => {
@@ -18,11 +20,14 @@ export default function Skills() {
     localStorage.setItem("theme", newMode ? "dark" : "light");
   };
 
+  if (!mounted) return null;
+
   const pageBg = darkMode ? "bg-gray-900 text-white" : "bg-gray-50 text-gray-900";
   const badgeBg = darkMode ? "bg-gray-800 border-gray-700 text-gray-300" : "bg-white border-gray-300 text-gray-700";
 
   return (
     <div className={`min-h-screen font-sans transition-all duration-300 ${pageBg}`}>
+      {/* ... rest of your skills page content stays exactly the same ... */}
       <div className="flex justify-between items-center px-8 py-6 max-w-6xl mx-auto">
         <Link href="/" className="text-xl font-bold">My Portfolio.</Link>
         <div className="flex gap-4 items-center">
