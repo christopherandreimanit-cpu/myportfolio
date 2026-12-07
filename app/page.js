@@ -1,14 +1,21 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import Link from "next/link";
 import { FaGithub } from "react-icons/fa";
 
 export default function Home() {
   const [darkMode, setDarkMode] = useState(false);
 
+  useEffect(() => {
+    const savedTheme = localStorage.getItem("theme");
+    if (savedTheme === "dark") setDarkMode(true);
+  }, []);
+
   const handleTheme = () => {
-    setDarkMode(!darkMode);
+    const newMode = !darkMode;
+    setDarkMode(newMode);
+    localStorage.setItem("theme", newMode ? "dark" : "light");
   };
 
   const pageBg = darkMode ? "bg-gray-900 text-white" : "bg-gray-50 text-gray-900";
@@ -16,8 +23,6 @@ export default function Home() {
 
   return (
     <div className={`min-h-screen font-sans transition-all duration-300 ${pageBg}`}>
-      
-      {/* Header */}
       <div className="flex justify-between items-center px-8 py-6 max-w-6xl mx-auto">
         <Link href="/" className="text-xl font-bold">My Portfolio.</Link>
         <div className="flex gap-4 items-center">
@@ -37,7 +42,6 @@ export default function Home() {
         </div>
       </div>
 
-      {/* Content */}
       <div className="max-w-4xl mx-auto px-8 pt-24 pb-12 flex flex-col items-start justify-center min-h-[75vh]">
         <span className="text-blue-500 font-semibold mb-3 tracking-wide">Hello, I am</span>
         <h2 className="text-6xl font-extrabold mb-4">Christopher Andrei Manit</h2>

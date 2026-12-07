@@ -1,14 +1,21 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { FaGithub } from "react-icons/fa";
 
 export default function Contact() {
   const [darkMode, setDarkMode] = useState(false);
 
+  useEffect(() => {
+    const savedTheme = localStorage.getItem("theme");
+    if (savedTheme === "dark") setDarkMode(true);
+  }, []);
+
   const handleTheme = () => {
-    setDarkMode(!darkMode);
+    const newMode = !darkMode;
+    setDarkMode(newMode);
+    localStorage.setItem("theme", newMode ? "dark" : "light");
   };
 
   const pageBg = darkMode ? "bg-gray-900 text-white" : "bg-gray-50 text-gray-900";
@@ -18,8 +25,6 @@ export default function Contact() {
 
   return (
     <div className={`min-h-screen font-sans transition-all duration-300 ${pageBg}`}>
-      
-      {/* Header */}
       <div className="flex justify-between items-center px-8 py-6 max-w-6xl mx-auto">
         <Link href="/" className="text-xl font-bold">My Portfolio.</Link>
         <div className="flex gap-4 items-center">
@@ -39,7 +44,6 @@ export default function Contact() {
         </div>
       </div>
 
-      {/* Content */}
       <div className="max-w-2xl mx-auto px-8 pt-16 pb-12">
         <h2 className="text-4xl font-extrabold mb-4">Contact Me</h2>
         <p className={`text-lg mb-8 ${textMuted}`}>Feel free to reach out for collaborations or just a friendly hello.</p>
