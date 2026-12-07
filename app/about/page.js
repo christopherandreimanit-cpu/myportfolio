@@ -56,7 +56,7 @@ export default function About() {
           <h3 className="text-2xl font-bold mb-4">Education</h3>
           <div className="mb-4">
             <h4 className="text-xl font-semibold">BS Information Technology</h4>
-            <p className={`text-sm mt-1 ${textMuted}`}>Holy Cross of Davao College | 2022 - Present</p>
+            <p className={`text-sm mt-1 ${textMuted}`}>Holy Cross of Davao College</p>
           </div>
         </div>
       </div>
